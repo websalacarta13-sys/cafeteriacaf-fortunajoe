@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Fortuna Joe | La Habana, Cuba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cafe-oscuro: #3E2723;
+            --cafe-medio: #5D4037;
+            --cafe-claro: #8D6E63;
+            --naranja: #E65100;
+            --naranja-claro: #FF6F00;
+            --naranja-suave: #FFE0B2;
+            --crema: #FFF3E0;
+            --dorado: #D4A574;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--crema);
+            color: var(--cafe-oscuro);
+            overflow-x: hidden;
+        }
+
+        /* CAFÉ CAYENDO ANIMACIÓN */
+        .coffee-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .coffee-drop {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        .coffee-drop::before {
+            content: '☕';
+            font-size: 20px;
+            color: var(--cafe-oscuro);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* MINI ANUNCIOS FLOTANTES */
+        .mini-ads-container {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mini-ad {
+            background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(230, 81, 0, 0.4);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            max-width: 160px;
+            text-align: center;
+            animation: pulse 3s ease-in-out infinite;
+            border: 2px solid var(--dorado);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mini-ad::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* HEADER HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--cafe-oscuro) 0%, var(--cafe-medio) 50%, var(--naranja) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,159,0,0.2) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--crema);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: var(--naranja-suave);
+            font-style: italic;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: var(--dorado);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .vintage-badge {
+            display: inline-block;
+            background: var(--naranja);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            border: 3px double white;
+            margin-top: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* MARCO DECORATIVO VINTAGE */
+        .vintage-frame {
+            border: 8px double var(--cafe-medio);
+            padding: 4px;
+            background: var(--crema);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .vintage-frame::before {
+            content: '❦';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--crema);
+            padding: 0 15px;
+            color: var(--naranja);
+            font-size: 1.5rem;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--cafe-oscuro);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cafe-oscuro), var(--naranja));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* SOBRE NOSOTROS */
+        .about {
+            background: linear-gradient(to bottom, var(--crema), var(--naranja-suave));
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--cafe-medio);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid var(--cafe-claro);
+        }
+
+        .ornament {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--naranja);
+            margin: 20px 0;
+        }
+
+        /* GALERÍA */
+        .gallery {
+            background: var(--cafe-oscuro);
+            color: var(--crema);
+        }
+
+        .gallery .section-title {
+            color: var(--crema);
+        }
+
+        .gallery .section-title::after {
+            background: linear-gradient(90deg, var(--crema), var(--naranja));
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 3px solid var(--dorado);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(62,39,35,0.9), transparent);
+            padding: 20px 10px 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+        }
+
+        /* MENÚ DESTACADO */
+        .menu-highlight {
+            background: linear-gradient(135deg, var(--naranja-suave), var(--crema));
+        }
+
+        .menu-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--naranja);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(230, 81, 0, 0.2);
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--cafe-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .menu-card p {
+            color: var(--cafe-medio);
+            font-style: italic;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: var(--naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* OPINIONES */
+        .reviews {
+            background: var(--cafe-medio);
+            color: var(--crema);
+            position: relative;
+        }
+
+        .reviews::before {
+            content: '"';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            font-size: 15rem;
+            color: rgba(255,255,255,0.05);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .reviews .section-title {
+            color: var(--crema);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '❝';
+            font-size: 3rem;
+            color: var(--naranja);
+            line-height: 1;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .review-author {
+            text-align: right;
+            color: var(--dorado);
+            font-weight: bold;
+        }
+
+        .stars {
+            color: var(--naranja);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* UBICACIÓN */
+        .location {
+            background: linear-gradient(to bottom, var(--crema), #fff);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .location-info {
+            font-size: 1.1rem;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--cafe-oscuro);
+            margin-bottom: 20px;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: start;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .location-detail .icon {
+            font-size: 1.5rem;
+            color: var(--naranja);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 5px solid var(--cafe-claro);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* HORARIOS */
+        .hours-banner {
+            background: linear-gradient(90deg, var(--cafe-oscuro), var(--cafe-medio), var(--naranja));
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--cafe-oscuro);
+            color: var(--crema);
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 5px solid var(--naranja);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--naranja-suave);
+        }
+
+        .social-links {
+            margin: 20px 0;
+            font-size: 2rem;
+        }
+
+        .social-links a {
+            color: var(--dorado);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--naranja);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+            color: var(--cafe-claro);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid,
+            .location-content,
+            .reviews-grid { grid-template-columns: 1fr; }
+            .gallery-grid,
+            .menu-cards { grid-template-columns: 1fr; }
+            .mini-ads-container { display: none; }
+        }
+
+        /* ANIMACIONES SCROLL */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* BOTÓN CTA */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(230, 81, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(230, 81, 0, 0.6);
+        }
+
+        /* CINTA DECORATIVA */
+        .ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--naranja);
+            color: white;
+            padding: 10px 40px;
+            transform: rotate(45deg);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CAFÉ CAYENDO -->
+    <div class="coffee-rain" id="coffeeRain"></div>
+
+    <!-- MINI ANUNCIOS FLOTANTES -->
+    <div class="mini-ads-container">
+        <div class="mini-ad">☕ ¡Café Fortuna Joe! Donde el tiempo se detiene...</div>
+        <div class="mini-ad">🎭 Ambiente bohemio y vintage único en La Habana</div>
+        <div class="mini-ad">🍰 Prueba nuestro "Café cualquier cosa" especialidad de la casa</div>
+        <div class="mini-ad">📍 Calle Aguiar 64, Habana Vieja</div>
+        <div class="mini-ad">⭐ Recomendado por viajeros de todo el mundo</div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Café Fortuna Joe</h1>
+            <p class="subtitle">Un rincón mágico en el corazón de La Habana</p>
+            <p class="tagline">Entre penumbras y poemas de Charles Chaplin, olvida tus pesares y vive intensamente el sabor de la tradición cubana.</p>
+            <div class="vintage-badge">✦ Est. Habana Vieja ✦</div>
+            <br><br>
+            <a href="#ubicacion" class="cta-button">Encuéntranos en el Mapa</a>
+        </div>
+    </header>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="about" id="nosotros">
+        <div class="vintage-frame">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div class="ornament">❦ ❦ ❦</div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>En una casa moderna y abierta del siglo XX, nació un lugar cargado de reminiscencias de otros tiempos. Café Fortuna Joe no es solo una cafetería; es una experiencia sensorial diseñada con espacios inusuales pero auténticos, verdaderamente una joya única en su tipo en La Habana.</p>
+                    
+                    <p>El estilo <strong>vintage</strong> del lugar lo hace totalmente distinto y maravilloso. Cada rincón está cuidadosamente decorado con objetos antiguos que no son cualquier cosa: desde máquinas de escribir hasta lámparas de gas, cada pieza cuenta una historia.</p>
+                    
+                    <p>Según nuestros visitantes, es un sitio donde la decoración es original e inesperada, con un ambiente ecléctico que mezcla lo antiguo con lo moderno, creando un espacio que te transporta a otra época mientras disfrutas del mejor café de la ciudad.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=400&fit=crop" alt="Interior vintage de Café Fortuna Joe">
+                    <div class="ribbon">¡Único en Cuba!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery" id="galeria">
+        <h2 class="section-title">Ambiente & Decoración</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&h=250&fit=crop" alt="Terraza bohemia">
+                <div class="gallery-caption">Terraza tranquila y acogedora</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=250&fit=crop" alt="Café artesanal">
+                <div class="gallery-caption">Nuestro café artesanal</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400&h=250&fit=crop" alt="Decoración vintage">
+                <div class="gallery-caption">Decoración ecléctica vintage</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=250&fit=crop" alt="Espacio interior">
+                <div class="gallery-caption">Espacios inusuales y auténticos</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=250&fit=crop" alt="Detalles antiguos">
+                <div class="gallery-caption">Detalles que cuentan historias</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=250&fit=crop" alt="Atmósfera nocturna">
+                <div class="gallery-caption">Magia entre penumbras</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ DESTACADO -->
+    <section class="menu-highlight" id="menu">
+        <h2 class="section-title">Especialidades de la Casa</h2>
+        <div class="ornament">☕ ☕ ☕</div>
+        <div class="menu-cards">
+            <div class="menu-card">
+                <div class="menu-icon">☕</div>
+                <h3>"Café Cualquier Cosa"</h3>
+                <p>La especialidad que hace olvidar todos los pesares. Un mágico elixir que ha conquistado a locales y turistas por igual.</p>
+                <span class="price-tag">⭐ Recomendado</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍔</div>
+                <h3>Hamburguesa Fortuna</h3>
+                <p>Con un toque cubano inesperado que sorprende al paladar. Acompañada de nuestra salsa secreta.</p>
+                <span class="price-tag">$ $$</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍖</div>
+                <h3>Plato de Chorizo</h3>
+                <p>Auténtico sabor cubano con presentación gourmet. Una delicia que no te puedes perder.</p>
+                <span class="price-tag">⭐⭐⭐</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍹</div>
+                <h3>Cócteles de Autor</h3>
+                <p>Bebidas creativas con ofertas especiales. Cada sorbo es una aventura de sabores tropicales.</p>
+                <span class="price-tag">Happy Hour</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🥐</div>
+                <h3>Snacks & Aperitivos</h3>
+                <p>Perfectos para acompañar tu café mientras disfrutas del ambiente bohemio y la buena música.</p>
+                <span class="price-tag">Todo el día</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🎂</div>
+                <h3>Postres Caseros</h3>
+                <p>El dulce final para una experiencia completa. Recetas tradicionales con un toque moderno.</p>
+                <span class="price-tag">Delicioso</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIONES REALES -->
+    <section class="reviews" id="opiniones">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Siempre me ha gustado principalmente por el estilo vintage del lugar, es totalmente distinto y eso lo hace maravilloso. Llevaba tiempo sin ir y me encantó volver."</p>
+                <p class="review-author">— Cliente habitual, TripAdvisor</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Un mágico ambiente entre penumbras y poemas de Charles Chaplin hacen que olvide todos mis pesares y viva intensamente. Lo mejor es el 'Café cualquier cosa'."</p>
+                <p class="review-author">— Guía Excelencias Cuba</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Un sitio cargado de reminiscencias de otros tiempos. Diseñado con espacios inusuales pero auténticos, verdaderamente una joya y único en su tipo."</p>
+                <p class="review-author">— AlaMesa Cuba</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"My favorite restaurant while in Havana for two weeks. Great vibe and decor, cool but friendly staff, high quality food from a clever menu. This cute spot is a must!"</p>
+                <p class="review-author">— Viajero internacional, Wanderlog</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-text">"Muy buena atención. Ambiente bohemio. Gran decoración. Buen servicio. Buenas ofertas en bebidas. Super original."</p>
+                <p class="review-author">— TripAdvisor Review</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"A very pleasant surprise. The ambiance and decor is unique. Extraordinary imagination and good taste in decoration and innovation."</p>
+                <p class="review-author">— TripAdvisor International</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORARIOS -->
+    <div class="hours-banner">
+        📅 Abierto todos los días &nbsp;|&nbsp; 🕐 Horario flexible &nbsp;|&nbsp; 🎵 Música ambiental en vivo
+    </div>
+
+    <!-- UBICACIÓN -->
+    <section class="location" id="ubicacion">
+        <h2 class="section-title">Encuéntranos</h2>
+        <div class="ornament">📍 📍 📍</div>
+        <div class="location-content">
+            <div class="location-info">
+                <h3>Café Fortuna Joe</h3>
+                
+                <div class="location-detail">
+                    <span class="icon">📍</span>
+                    <div>
+                        <strong>Dirección:</strong><br>
+                        Calle Aguiar 64 entre Peña Pobre y Cuarteles<br>
+                        Habana Vieja, La Habana, Cuba
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <span class="icon">🗺️</span>
+                    <div>
+                        <strong>Plus Code:</strong><br>
+                        4JVW+353, La Habana, Cuba
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <span class="icon">🍽️</span>
+                    <div>
+                        <strong>Cocina:</strong><br>
+                        Cubana, Internacional, Aperitivos, Snacks
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <span class="icon">🎭</span>
+                    <div>
+                        <strong>Ambiente:</strong><br>
+                        Bohemio, Vintage, Ecléctico, Único en La Habana
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <span class="icon">👥</span>
+                    <div>
+                        <strong>Perfecto para:</strong><br>
+                        Parejas, Grupos de amigos, Turistas, Locales hipsters
+                    </div>
+                </div>
+
+                <br>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Fortuna+Joe+Havana" target="_blank" class="cta-button">Ver en Google Maps</a>
+            </div>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3669.7423!2d-82.3667!3d23.1136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDA2JzQ5LjQiTiA4MsKwMjInMDAuMCJX!5e0!3m2!1ses!2scu!4v1234567890"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Café Fortuna Joe</div>
+            <p style="font-style: italic; margin-bottom: 20px;">"Donde cada taza cuenta una historia..."</p>
+            
+            <div class="ornament" style="color: var(--naranja);">❦ ❦ ❦</div>
+            
+            <div class="social-links">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="TripAdvisor">✈️</a>
+            </div>
+            
+            <p style="margin: 20px 0;">
+                <strong>Calle Aguiar 64, Habana Vieja, La Habana, Cuba</strong><br>
+                <span style="color: var(--dorado);">4JVW+353</span>
+            </p>
+            
+            <div class="copyright">
+                <p>© 2024 Café Fortuna Joe. Todos los derechos reservados.</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Diseñado con ❤️ y mucho ☕ en La Habana</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generar café cayendo
+        function createCoffeeRain() {
+            const container = document.getElementById('coffeeRain');
+            const drops = 25;
+            
+            for (let i = 0; i < drops; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'coffee-drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                drop.style.animationDelay = Math.random() * 5 + 's';
+                drop.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(drop);
+            }
+        }
+
+        // Animaciones al scroll
+        function handleScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            createCoffeeRain();
+            handleScroll();
+        });
+        
+        window.addEventListener('scroll', handleScroll);
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
